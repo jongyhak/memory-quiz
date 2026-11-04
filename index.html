@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7080 그때 그 시절 추억의 단어 & 생활 상식 퀴즈 - 시니어 라이프 포털</title>
+<meta name="description" content="정겨운 1970~80년대 추억의 물건과 생활 상식을 맞히며 두뇌 활력을 깨우는 무료 기억력 퀴즈 게임입니다. 회상 요법과 치매 예방 칼럼도 함께 확인하세요.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4970826371996884" crossorigin="anonymous"></script>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+    background-color: #f0fdf4;
+    color: #222;
+    margin: 0;
+    padding: 15px;
+    line-height: 1.75;
+  }
+  .quiz-container {
+    max-width: 680px;
+    margin: 15px auto 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 32px 24px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    text-align: center;
+    border-top: 6px solid #16a34a;
+  }
+  .badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 26px; color: #111827; margin: 0 0 10px; word-break: keep-all; }
+  .desc { font-size: 16px; color: #4b5563; margin-bottom: 24px; }
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    font-weight: 800;
+    color: #15803d;
+    margin-bottom: 15px;
+    padding: 0 5px;
+  }
+  .q-box {
+    font-size: 21px;
+    font-weight: 800;
+    color: #1f2937;
+    margin-bottom: 22px;
+    word-break: keep-all;
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    padding: 22px 18px;
+    border-radius: 14px;
+  }
+  .choice-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .choice-btn:hover {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+  .feedback {
+    display: none;
+    margin: 18px 0;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .next-btn {
+    display: none;
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 800;
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .result-screen { display: none; }
+  .score-title { font-size: 28px; font-weight: 800; color: #15803d; margin: 15px 0; }
+  .score-msg {
+    font-size: 17px;
+    color: #374151;
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    word-break: keep-all;
+  }
+  .btn-group { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .act-btn {
+    padding: 15px 22px;
+    font-size: 17px;
+    font-weight: 800;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .btn-retry { background: #e5e7eb; color: #1f2937; }
+  .btn-share { background: #fee500; color: #191919; }
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+  <span class="badge">🏫 두뇌 활력 & 기억력 테스트</span>
+  <h1>7080 그때 그 시절 추억의 상식 퀴즈</h1>
+  <p class="desc">정겨운 옛 시절 이야기를 떠올리며 나의 기억력 나이를 확인해 보세요!</p>
+
+  <div id="playScreen">
+    <div class="status-bar">
+      <span id="qStep">문제 1 / 5</span>
+      <span id="curScore">현재 점수: 0점</span>
+    </div>
+    <div class="q-box" id="qContent"></div>
+    <div id="choiceList"></div>
+    <div class="feedback" id="expBox"></div>
+    <button class="next-btn" id="nextBtn" onclick="goNext()">다음 문제 풀기 👉</button>
+  </div>
+
+  <div id="endScreen" class="result-screen">
+    <div style="font-size: 16px; font-weight: 700; color: #6b7280;">나의 추억 기억력 점수는?</div>
+    <div class="score-title" id="finalScore"></div>
+    <div class="score-msg" id="finalComment"></div>
+    <div class="btn-group">
+      <button class="act-btn btn-retry" onclick="startQuiz()">🔄 처음부터 다시 풀기</button>
+      <button class="act-btn btn-share" onclick="shareScore()">💬 카톡으로 점수 자랑하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 애드센스 승인용 상세 가이드 및 칼럼 섹션 -->
+<section style="max-width: 680px; margin: 30px auto; padding: 30px 24px; background: #ffffff; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: left;">
+  <h2 style="font-size: 21px; color: #15803d; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; margin-top: 0;">🧠 추억 회상 퀴즈(Reminiscence Therapy)가 시니어 뇌 건강에 미치는 놀라운 효과</h2>
+  <p style="font-size: 15.5px; color: #4b5563;">과거의 정겨웠던 시절을 떠올리고 당시 사용하던 물건이나 생활 풍경을 맞히는 '추억의 단어 퀴즈'는 단순한 오락을 넘어 현대 노인의학 및 인지심리학에서 권장하는 <strong>회상 요법(Reminiscence Therapy)</strong>의 핵심 원리를 담고 있습니다. 중장년층이 익숙한 과거의 기억을 탐색하고 인출하는 과정은 뇌의 전반적인 신경망을 깨우는 훌륭한 두뇌 운동입니다.</p>
+
+  <h3 style="font-size: 18px; color: #1f2937; margin-top: 26px;">1. 장기 기억 인출을 통한 해마와 전두엽의 동시 자극</h3>
+  <p style="font-size: 15.5px; color: #4b5563;">인간의 기억은 크게 최근의 일을 기억하는 '단기 기억'과 오래전 경험을 저장하는 '장기 기억'으로 나뉩니다. 나이가 들면서 최근의 일은 깜빡하기 쉬워도, 1970~80년대 학창 시절이나 청년기의 기억은 뇌 깊은 곳에 선명하게 남아 있는 경우가 많습니다. 퀴즈를 풀며 오래전 단어를 떠올릴 때 뇌의 측두엽과 해마에 저장된 장기 기억 정보가 전두엽으로 전달되며 신경세포 간 시냅스 연결이 다시금 튼튼해집니다. 이는 단기 작업 기억력과 언어 유창성을 유지하는 데 큰 도움을 줍니다.</p>
+
+  <h3 style="font-size: 18px; color: #1f2937; margin-top: 26px;">2. 정서적 안정감 회복과 자기 효능감 향상</h3>
+  <p style="font-size: 15.5px; color: #4b5563;">빠르게 변화하는 디지털 환경 속에서 시니어 세대는 때때로 낯선 신조어와 복잡한 기계 때문에 피로감을 느끼곤 합니다. 반면 본인이 가장 잘 알고 직접 경험했던 시절의 생활 상식 퀴즈를 풀면서 정답을 맞히는 경험은 <strong>자기 효능감(Self-efficacy, 내가 문제를 잘 해결할 수 있다는 자신감)</strong>을 크게 높여줍니다. 또한 그리운 시절의 따뜻한 정서를 회상하는 것만으로도 심리적 위안과 긍정적인 에너지가 충전됩니다.</p>
+
+  <h3 style="font-size: 18px; color: #1f2937; margin-top: 26px;">3. 일상 속 기억력 유지를 위한 3대 두뇌 건강 습관</h3>
+  <ul style="font-size: 15.5px; color: #4b5563; padding-left: 20px;">
+    <li style="margin-bottom: 10px;"><strong>하루 10분 상식 퀴즈 및 퍼즐 풀기:</strong> 매일 규칙적으로 단어를 연상하거나 숫자를 계산하는 가벼운 두뇌 게임을 즐기면 뇌 혈류량이 증가하여 인지 예비능이 강화됩니다.</li>
+    <li style="margin-bottom: 10px;"><strong>옛 친구·가족과 추억 이야기 나누기:</strong> 퀴즈에 나온 옛날 물건이나 사건을 주제로 지인들과 대화를 나누면 언어 중추와 감정 중추가 동시에 활성화됩니다.</li>
+    <li style="margin-bottom: 10px;"><strong>꾸준한 유산소 운동과 수분 섭취:</strong> 하루 30분 걷기 운동은 뇌신경 성장인자(BDNF) 분비를 촉진하여 기억력 감퇴를 막는 가장 확실한 방법입니다.</li>
+  </ul>
+
+  <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; text-align: center;">
+    <a href="https://jongyhak.github.io/" style="display: inline-block; padding: 12px 22px; background: #1a56db; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 15px;">🏠 시니어 & 라이프 메인 포털 홈으로 이동</a>
+  </div>
+</section>
+
+<script>
+const quizData = [
+  {
+    q: "Q1. 1970~80년대 추운 겨울철, 아랫목 이불 속에 넣어두면 온기가 오래 유지되던 정겨운 주방 식기는 무엇일까요?",
+    choices: ["① 양은 냄비", "② 사기 대접 (스테인리스 뚜껑 밥공기)", "③ 플라스틱 바가지"],
+    answer: 1,
+    exp: "정답은 ②번입니다! 어머니께서 늦게 귀가하는 가족을 위해 따뜻한 밥그릇을 아랫목 이불 속에 묻어두시던 정겨운 풍경이 있었습니다."
+  },
+  {
+    q: "Q2. 옛날 초등학교(국민학교) 교실 한가운데 놓여 있던 난로 위에서, 겨울철 도시락을 층층이 쌓아 데워 먹던 추억의 도시락 재질은?",
+    choices: ["① 노란 양은(알루미늄) 도시락", "② 유리 밀폐용기", "③ 대나무 채반"],
+    answer: 0,
+    exp: "정답은 ①번 '양은 도시락'입니다! 4교시쯤 난로 위에 올려두면 밥 밑바닥이 노릇노릇하게 눌어붙어 김치와 함께 비벼 먹던 최고의 별미였습니다."
+  },
+  {
+    q: "Q3. 스마트폰이 없던 시절, 공중전화 부스 앞에서 줄을 서며 주머니 속에 꼭 챙겨 다녔던 전화 전용 화폐의 이름은?",
+    choices: ["① 버스 회수권", "② 공중전화 토큰 (동전)", "③ 우표"],
+    answer: 1,
+    exp: "정답은 ②번입니다! 동전이나 황동색 공중전화 전용 토큰을 넣고 다이얼이나 버튼을 눌러 소중한 사람의 목소리를 듣곤 했습니다."
+  },
+  {
+    q: "Q4. 여름철 저녁이면 동네 골목마다 하얀 연기를 내뿜으며 달려와 아이들이 줄지어 따라뛰게 만들었던 추억의 차량은?",
+    choices: ["① 방역 소독차", "② 이삿짐 트럭", "③ 우유 배달차"],
+    answer: 0,
+    exp: "정답은 ①번 '소독차'입니다! 뿌연 연기가 피어오르면 동네 아이들이 신이 나서 소독차 뒤를 한참 동안 따라 달리던 진풍경이 펼쳐졌습니다."
+  },
+  {
+    q: "Q5. 명절이나 집안 잔칫날, 동네 어르신들과 가족들이 둘러앉아 네 개의 나무 막대기를 던지며 승부를 겨루던 전통 민속놀이는?",
+    choices: ["① 자치기", "② 딱지치기", "③ 윷놀이"],
+    answer: 2,
+    exp: "정답은 ③번 '윷놀이'입니다! 도·개·걸·윷·모를 외치며 말판을 옮길 때마다 온 집안에 웃음소리가 끊이지 않았던 최고의 가족 놀이입니다."
+  }
+];
+
+let idx = 0;
+let score = 0;
+let answered = false;
+
+function loadQuiz() {
+  answered = false;
+  const item = quizData[idx];
+  document.getElementById('qStep').innerText = `문제 ${idx + 1} / ${quizData.length}`;
+  document.getElementById('curScore').innerText = `현재 점수: ${score}점`;
+  document.getElementById('qContent').innerText = item.q;
+  document.getElementById('expBox').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const list = document.getElementById('choiceList');
+  list.innerHTML = '';
+  item.choices.forEach((ch, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerText = ch;
+    btn.onclick = () => checkAns(i, btn);
+    list.appendChild(btn);
+  });
+}
+
+function checkAns(choiceIdx, btn) {
+  if (answered) return;
+  answered = true;
+  const item = quizData[idx];
+  const exp = document.getElementById('expBox');
+  exp.style.display = 'block';
+
+  if (choiceIdx === item.answer) {
+    score += 20;
+    btn.style.background = '#dcfce7';
+    btn.style.borderColor = '#16a34a';
+    exp.style.background = '#dcfce7';
+    exp.style.color = '#14532d';
+    exp.innerHTML = `⭕ <strong>정답입니다! (+20점)</strong><br>${item.exp}`;
+  } else {
+    btn.style.background = '#fee2e2';
+    btn.style.borderColor = '#ef4444';
+    exp.style.background = '#fef2f2';
+    exp.style.color = '#7f1d1d';
+    exp.innerHTML = `❌ <strong>아쉽습니다!</strong><br>${item.exp}`;
+  }
+  document.getElementById('curScore').innerText = `현재 점수: ${score}점`;
+  document.getElementById('nextBtn').style.display = 'block';
+}
+
+function goNext() {
+  idx++;
+  if (idx < quizData.length) {
+    loadQuiz();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  document.getElementById('playScreen').style.display = 'none';
+  document.getElementById('endScreen').style.display = 'block';
+  document.getElementById('finalScore').innerText = `총점 ${score}점 / 100점`;
+  let msg = "";
+  if (score === 100) {
+    msg = "🏆 <strong>[기억력 박사 등급]</strong><br>와우! 5문제를 모두 맞히셨습니다. 그때 그 시절의 소중한 추억과 생생한 두뇌 회전력을 완벽하게 유지하고 계시는군요!";
+  } else if (score >= 60) {
+    msg = "👏 <strong>[청춘 기억력 등급]</strong><br>훌륭합니다! 정겨운 옛 추억을 아주 잘 기억하고 계시네요. 친구들과 함께 문제를 나누며 이야기꽃을 피워보세요.";
+  } else {
+    msg = "😊 <strong>[새록새록 회상 등급]</strong><br>가물가물했던 옛 기억이 다시 떠오르셨나요? 다시 한 번 풀어보며 두뇌에 상쾌한 자극을 선물해 보세요!";
+  }
+  document.getElementById('finalComment').innerHTML = msg;
+}
+
+function startQuiz() {
+  idx = 0;
+  score = 0;
+  document.getElementById('endScreen').style.display = 'none';
+  document.getElementById('playScreen').style.display = 'block';
+  loadQuiz();
+}
+
+function shareScore() {
+  const text = `🏫 7080 추억의 상식 퀴즈 결과: [${score}점 / 100점]\n\n그때 그 시절 문제, 당신은 몇 개나 기억하시나요?\n👉 퀴즈 풀어보기: https://jongyhak.github.io/memory-quiz/`;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("✅ 점수가 복사되었습니다! 카카오톡 채팅방에 '붙여넣기' 하여 친구들과 내기해 보세요.");
+  });
+}
+
+loadQuiz();
+</script>
+</body>
+</html>
